@@ -26,7 +26,7 @@ from .content import (
     ts,
     verify,
 )
-from .state import SOURCES
+from .state import NAME, SOURCES
 
 
 def retry_at(header, now):
@@ -158,7 +158,7 @@ class Engine:
             "https://codex-reset.com/api/" + src,
             params={"locale": "zh"},
             headers={
-                "User-Agent": f"astrbot_plugin_codex_reset/1.0.0 (+{self.contact})"
+                "User-Agent": f"{NAME}/1.0.0 (+{self.contact})"
             },
             proxy=self.net["proxy"] or None,
             timeout=aiohttp.ClientTimeout(total=self.net["timeout"]),

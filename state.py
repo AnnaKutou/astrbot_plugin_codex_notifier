@@ -8,7 +8,7 @@ from time import time
 
 from .content import CODES, NAMES, TEMPLATES, validate
 
-NAME = "astrbot_plugin_codex_reset"
+NAME = "astrbot_plugin_codex_notifier"
 SCHEMA = json.loads(Path(__file__).with_name("_conf_schema.json").read_text("utf8"))
 FALLBACK = {
     g: {k: v["default"] for k, v in s["items"].items()} for g, s in SCHEMA.items()
@@ -368,7 +368,7 @@ class Store:
                 return "当前未开放主动查询。"
             return None
         return (
-            "Codex重置通知 · "
+            "Codex 通知助手 · "
             + ("群聊 @ 提醒" if g else "好友私聊")
             + "\n/codex 订阅 · "
             + (
@@ -389,4 +389,5 @@ class Store:
             + ("\n/codex 重置订阅 · 恢复默认" if g else "")
             + "\n/codex 预测｜历史｜状态｜最新"
             + ("\n群管理 · /codex " + "｜".join(controls) if controls else "")
+            + "\n插件源码：https://github.com/AnnaKutou/astrbot_plugin_codex_notifier"
         )

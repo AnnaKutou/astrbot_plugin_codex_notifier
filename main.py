@@ -50,7 +50,7 @@ def segments(body, users):
     return parts
 
 
-class CodexReset(Star):
+class CodexNotifier(Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
         self.config = config
@@ -66,10 +66,10 @@ class CodexReset(Star):
             self.store, self.send_qq, self.notify_admin, self.translate
         )
         self.context.register_web_api(
-            "/" + NAME + "/state", self.web_state, ["GET"], "Codex重置通知管理数据"
+            "/" + NAME + "/state", self.web_state, ["GET"], "Codex 通知助手管理数据"
         )
         self.context.register_web_api(
-            "/" + NAME + "/manage", self.web_manage, ["POST"], "Codex重置通知管理操作"
+            "/" + NAME + "/manage", self.web_manage, ["POST"], "Codex 通知助手管理操作"
         )
         self.active = True
         self.tasks = [
@@ -78,7 +78,7 @@ class CodexReset(Star):
         ]
         if not self.engine.ready:
             self.logger.warning(
-                "Codex重置通知：请在插件配置中填写项目网址或联系邮箱，保存后开始获取数据。"
+                "Codex 通知助手：请在插件配置中填写项目网址或联系邮箱，保存后开始获取数据。"
             )
 
     async def terminate(self):
@@ -143,7 +143,7 @@ class CodexReset(Star):
     @filter.platform_adapter_type(filter.PlatformAdapterType.AIOCQHTTP)
     @filter.command("codex", alias=ALIASES)
     async def codex(self, event: AstrMessageEvent):
-        """Codex重置通知 · 订阅、退订、预测、历史、状态、最新。"""
+        """Codex 通知助手 · 订阅、退订、预测、历史、状态、最新。"""
         if not self.active or event.get_platform_name() != "aiocqhttp":
             return
         uid = str(event.get_sender_id())

@@ -47,8 +47,8 @@
       "contact": {
         "description": "项目联系方式",
         "type": "string",
-        "default": "",
-        "hint": "必填。填项目网址或联系邮箱，用于向 codex-reset.com 标识请求方。请勿填写密钥。",
+        "default": "https://github.com/AnnaKutou/astrbot_plugin_codex_notifier",
+        "hint": "默认使用本插件的 GitHub 项目地址，可改为有效网址或联系邮箱，用于向 codex-reset.com 标识请求方。请勿填写密钥。",
         "obvious_hint": true
       },
       "web_users": {
