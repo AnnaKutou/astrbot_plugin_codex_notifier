@@ -12,4 +12,4 @@ views:
   - name: manage
     target: plugin_page
     title: Codex 通知助手
-    icon: views/manage/icon.svg
+    icon: views/manage/icon.png
