@@ -56,20 +56,33 @@ function member(r,uid){
  const codes=Object.keys(r.members[uid]||{})
  ask(uid?'编辑订阅 · '+uid:'新增订阅成员','<div class="stack">'+(uid?'':'<input id="uid" placeholder="成员 QQ 号" inputmode="numeric">')+checks('member',codes)+'<small>取消全部勾选并确认，将移除该会话内的订阅。</small></div>',()=>save({op:'member',key:r.key,uid:uid||$('#uid').value.trim(),codes:selected('member')}))
 }
+function projectTags(codes){
+ if(!codes.length)return '<span class="muted">无</span>'
+ return '<span class="projects">'+codes.map(k=>
+  '<span class="project"><b>'+esc(k)+'</b> '+esc(d.names[k]??'未知项目')+'</span>'
+ ).join('')+'</span>'
+}
 function rooms(){
  const list=d.rooms.filter(r=>r.group===(tab===1)), r=list.find(x=>x.key===room)
  if(!r){
  main.innerHTML=pane(tabs[tab],'<input id="search" placeholder="搜索号码或机器人实例"><div id="results"></div>')
  function draw(){
  const hits=list.filter(x=>roomName(x).toLowerCase().includes($('#search').value.toLowerCase()))
- $('#results').innerHTML=hits.length?hits.map((x,i)=>'<div class="row"><div>'+esc(roomName(x))+'<br><small>'+(x.group?Object.keys(x.members).length+' 位订阅者':'已选 '+(Object.keys(x.members[x.target]||{}).join('、')||'无'))+'</small></div><span class="chip push">'+(x.group?!x.enabled?'已关闭':Object.keys(x.since).length?'已开启':'已暂停':Object.keys(x.since).length?'订阅中':'未推送')+'</span><button data-room="'+i+'">管理</button></div>').join(''):empty(list.length?'没有匹配的会话':'暂无记录。请先在 QQ 中发送 /codex。')
+ $('#results').innerHTML=hits.length?hits.map((x,i)=>{
+  const status=x.group?(!x.enabled?'已关闭':Object.keys(x.since).length?'已开启':'已暂停'):Object.keys(x.since).length?'订阅中':'未推送'
+  const summary=x.group?Object.keys(x.members).length+' 位订阅者':'已选 '+projectTags(Object.keys(x.members[x.target]||{}))
+  return '<div class="row room-summary"><div class="wide">'+esc(roomName(x))+
+   '<div class="selection muted">'+summary+'</div></div><span class="chip">'+status+'</span><button data-room="'+i+'">管理</button></div>'
+ }).join(''):empty(list.length?'没有匹配的会话':'暂无记录。请先在 QQ 中发送 /codex。')
  all('[data-room]').forEach(b=>b.onclick=()=>{room=hits[b.dataset.room].key;rooms()})
  }
  $('#search').oninput=draw;draw();return
  }
  const uids=Object.keys(r.members)
  main.innerHTML='<div class="actions"><button id="back">‹ 返回列表</button><h3>'+esc(roomName(r))+'</h3>'+(r.group?'<button id="toggle" class="push '+(r.enabled?'danger':'primary')+'">'+(r.enabled?'关闭':'开启')+'本群推送</button>':'')+'</div>'+
- pane('订阅管理','<div class="actions"><button id="add">'+(r.group?'添加成员':'编辑好友订阅')+'</button><small>当前生效项目　'+(Object.keys(r.since).join('、')||'无')+'</small></div>'+uids.map((u,i)=>'<div class="row">'+esc(u)+'<span class="muted">'+Object.keys(r.members[u]).join('、')+'</span><button class="push" data-user="'+i+'">编辑</button></div>').join(''))+
+ pane('订阅管理','<div class="actions"><b>当前生效项目</b><button id="add" class="push">'+(r.group?'添加成员':'编辑好友订阅')+'</button></div>'+
+ '<div class="effective-projects">'+(Object.keys(r.since).length?projectTags(Object.keys(r.since)):empty('暂无生效项目'))+'</div>'+
+ uids.map((u,i)=>'<div class="row member-row"><span>'+esc(u)+'</span><div class="wide selection"><small>'+(r.group?'已订阅 @':'已订阅')+'</small>'+projectTags(Object.keys(r.members[u]))+'</div><button data-user="'+i+'">编辑</button></div>').join(''))+
  (r.group?pane('本群配置','<p class="muted">未覆盖的项目跟随原生配置。恢复继承不影响群开关和成员名单。</p><div id="options"></div><div class="bar"><button id="reset">全部恢复继承</button><button id="apply" class="primary">保存群配置</button></div>'):'')
  $('#back').onclick=()=>safe(()=>{room=null;rooms()})
  $('#add').onclick=()=>safe(()=>member(r,r.group?'':r.target))
@@ -78,8 +91,8 @@ function rooms(){
  $('#toggle').onclick=()=>safe(()=>ask($('#toggle').textContent+'？','将修改群 '+esc(r.target)+' 的推送开关，保留订阅记录。',()=>save({op:'toggle',key:r.key,enabled:!r.enabled})))
  $('#options').innerHTML=Object.entries(r.effective).map(([k,v])=>{
  let bool=typeof v==='boolean',current=k in r.over?(bool?String(v):'custom'):'inherit'
- let value=Array.isArray(v)?v.join('、')||'无':bool?v?'开启':'关闭':v
- return '<div class="row"><div class="wide">'+esc(d.labels[k])+'<br><small>当前设置　'+esc(value)+'</small></div><select data-field="'+k+'">'+opt('inherit','继承全局',current)+(bool?opt('true','独立开启',current)+opt('false','独立关闭',current):opt('custom','自定义',current))+'</select>'+(bool?'':'<div style="width:100%" id="box-'+k+'" '+(current==='inherit'?'hidden':'')+'>'+(Array.isArray(v)?checks(k,v):'<input id="batch" type="number" min="1" max="100" value="'+v+'">')+'</div>')+'</div>'
+ let value=Array.isArray(v)?projectTags(v):esc(bool?v?'开启':'关闭':v)
+ return '<div class="row"><div class="wide">'+esc(d.labels[k])+'<div class="selection muted">当前设置 '+value+'</div></div><select data-field="'+k+'">'+opt('inherit','继承全局',current)+(bool?opt('true','独立开启',current)+opt('false','独立关闭',current):opt('custom','自定义',current))+'</select>'+(bool?'':'<div style="width:100%" id="box-'+k+'" '+(current==='inherit'?'hidden':'')+'>'+(Array.isArray(v)?checks(k,v):'<input id="batch" type="number" min="1" max="100" value="'+v+'">')+'</div>')+'</div>'
  }).join('')
  $('#options').onchange=e=>{dirty=true;let k=e.target.dataset.field;if(k&&$('#box-'+k))$('#box-'+k).hidden=e.target.value==='inherit'}
  $('#reset').onclick=()=>ask('恢复本群全部继承？','本群独立设置将清除。',()=>save({op:'override',key:r.key,values:{}}))

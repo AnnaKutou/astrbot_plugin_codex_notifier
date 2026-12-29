@@ -80,7 +80,7 @@
 
 ## 安装与启用
 
-需要 AstrBot 4.30 系列，并通过 `aiocqhttp` 适配器接入 QQ OneBot v11。
+需要AstrBot 4.30+，当前仅适配QQ平台（Onebot协议）
 
 1. 从 [GitHub Releases](https://github.com/AnnaKutou/astrbot_plugin_codex_notifier/releases/latest) 下载 `astrbot_plugin_codex_notifier-1.0.0.zip`，在 AstrBot 插件管理中上传并启用。
 2. **群聊**默认关闭。群主、群管理员或 AstrBot 管理员在目标群发送 `/codex 开启`。群成员再按需订阅个人 @ 提醒。
