@@ -1,0 +1,14 @@
+name: astrbot_plugin_codex_reset
+display_name: Codex重置通知
+author: codex-reset-local
+version: "1.0.0"
+desc: QQ 群聊与好友私聊的 Codex 额度重置、预告、预测和服务状态通知。使用 /codex 查看帮助。
+category: integration
+support_platforms:
+  - aiocqhttp
+astrbot_version: ">=4.30,<5"
+views:
+  - name: manage
+    target: plugin_page
+    title: Codex重置通知
+    icon: views/manage/icon.svg

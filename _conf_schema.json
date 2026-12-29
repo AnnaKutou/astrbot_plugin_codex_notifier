@@ -1,0 +1,336 @@
+{
+  "basic": {
+    "type": "object",
+    "description": "功能开关",
+    "items": {
+      "auto": {
+        "description": "自动推送",
+        "type": "bool",
+        "default": true,
+        "hint": "关闭后暂停业务通知，保留查询和订阅。恢复后不补发暂停期间的消息。",
+        "obvious_hint": true
+      },
+      "groups": {
+        "description": "允许群聊推送",
+        "type": "bool",
+        "default": true,
+        "hint": "群聊仍须逐群发送 /codex 开启。",
+        "obvious_hint": true
+      },
+      "private": {
+        "description": "允许好友私聊推送",
+        "type": "bool",
+        "default": true
+      },
+      "at": {
+        "description": "允许群聊 @",
+        "type": "bool",
+        "default": true
+      },
+      "query": {
+        "description": "允许主动查询",
+        "type": "bool",
+        "default": true
+      },
+      "daily": {
+        "description": "允许每日预测",
+        "type": "bool",
+        "default": true
+      },
+      "clock": {
+        "description": "统一日报时间（北京时间）",
+        "type": "string",
+        "default": "08:00",
+        "hint": "24 小时制 HH:MM，群聊和私聊共用。",
+        "obvious_hint": true
+      },
+      "contact": {
+        "description": "项目联系方式",
+        "type": "string",
+        "default": "",
+        "hint": "必填。填项目网址或联系邮箱，用于向 codex-reset.com 标识请求方。请勿填写密钥。",
+        "obvious_hint": true
+      },
+      "web_users": {
+        "description": "额外授权的 WebUI 管理员用户名",
+        "type": "list",
+        "default": [],
+        "hint": "默认仅允许 AstrBot 主面板账号。此列表中的账号可管理所有会话，请谨慎授权。",
+        "obvious_hint": true
+      }
+    },
+    "collapsed": false
+  },
+  "defaults": {
+    "type": "object",
+    "description": "群聊默认设置",
+    "items": {
+      "events": {
+        "description": "群消息项目",
+        "type": "list",
+        "default": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "08"
+        ],
+        "options": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "08"
+        ],
+        "labels": [
+          "01 全局重置",
+          "02 重置预告",
+          "03 Banked Reset",
+          "04 额度提升及补偿",
+          "05 重置暗示",
+          "06 每日预测",
+          "08 故障与恢复"
+        ],
+        "render_type": "checkbox"
+      },
+      "allowed": {
+        "description": "可选 @ 项目",
+        "type": "list",
+        "default": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "08"
+        ],
+        "options": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "08"
+        ],
+        "labels": [
+          "01 全局重置",
+          "02 重置预告",
+          "03 Banked Reset",
+          "04 额度提升及补偿",
+          "05 重置暗示",
+          "06 每日预测",
+          "08 故障与恢复"
+        ],
+        "render_type": "checkbox"
+      },
+      "starter": {
+        "description": "首次无参数订阅",
+        "type": "list",
+        "default": [
+          "01",
+          "03",
+          "04"
+        ],
+        "options": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "08"
+        ],
+        "labels": [
+          "01 全局重置",
+          "02 重置预告",
+          "03 Banked Reset",
+          "04 额度提升及补偿",
+          "05 重置暗示",
+          "06 每日预测",
+          "08 故障与恢复"
+        ],
+        "render_type": "checkbox"
+      },
+      "mention": {
+        "description": "本群启用 @",
+        "type": "bool",
+        "default": true
+      },
+      "batch": {
+        "description": "单批最多 @ 人数",
+        "type": "int",
+        "default": 10
+      },
+      "owner": {
+        "description": "允许群主开关群推送",
+        "type": "bool",
+        "default": true
+      },
+      "admin": {
+        "description": "允许群管理员开关群推送",
+        "type": "bool",
+        "default": true
+      },
+      "list": {
+        "description": "群管理可看名单与配置",
+        "type": "bool",
+        "default": true
+      },
+      "remove": {
+        "description": "群管理可移除订阅",
+        "type": "bool",
+        "default": true
+      },
+      "subscribe": {
+        "description": "群成员可自主订阅",
+        "type": "bool",
+        "default": true
+      },
+      "ask": {
+        "description": "群成员可查询",
+        "type": "bool",
+        "default": true
+      }
+    },
+    "collapsed": true
+  },
+  "network": {
+    "type": "object",
+    "description": "轮询与缓存",
+    "items": {
+      "cycle": {
+        "description": "完整轮询周期（秒）",
+        "type": "int",
+        "default": 300,
+        "hint": "每次全站请求至少间隔 60 秒，三个接口都需要时周期至少 180 秒。",
+        "obvious_hint": true
+      },
+      "cache": {
+        "description": "查询缓存（秒）",
+        "type": "int",
+        "default": 300
+      },
+      "timeout": {
+        "description": "超时（秒）",
+        "type": "int",
+        "default": 15
+      },
+      "proxy": {
+        "description": "HTTP 代理地址",
+        "type": "string",
+        "default": "",
+        "secret": true
+      },
+      "catchup": {
+        "description": "离线补发上限（小时，0 表示关闭）",
+        "type": "int",
+        "default": 6
+      },
+      "cooldown": {
+        "description": "个人查询冷却（秒）",
+        "type": "int",
+        "default": 10
+      }
+    },
+    "collapsed": true
+  },
+  "send": {
+    "type": "object",
+    "description": "消息与翻译",
+    "items": {
+      "gap": {
+        "description": "会话间隔（秒）",
+        "type": "int",
+        "default": 2
+      },
+      "batch_gap": {
+        "description": "分批 @ 间隔（秒）",
+        "type": "int",
+        "default": 3
+      },
+      "retry": {
+        "description": "明确发送失败后重试一次",
+        "type": "bool",
+        "default": true
+      },
+      "links": {
+        "description": "附上原始推文链接",
+        "type": "bool",
+        "default": true
+      },
+      "mode": {
+        "description": "翻译模式",
+        "type": "string",
+        "default": "api",
+        "options": [
+          "original",
+          "api",
+          "llm"
+        ],
+        "labels": [
+          "仅原文",
+          "优先 API 中文",
+          "缺少译文时使用大模型"
+        ]
+      },
+      "model": {
+        "description": "可选翻译模型",
+        "type": "string",
+        "default": "",
+        "_special": "select_provider"
+      }
+    },
+    "collapsed": true
+  },
+  "ops": {
+    "type": "object",
+    "description": "运维与日志",
+    "items": {
+      "alert": {
+        "description": "接口异常提醒",
+        "type": "bool",
+        "default": true
+      },
+      "recover": {
+        "description": "恢复提醒",
+        "type": "bool",
+        "default": true
+      },
+      "interval": {
+        "description": "持续异常提醒间隔（分钟）",
+        "type": "int",
+        "default": 30
+      },
+      "targets": {
+        "description": "管理员私聊会话",
+        "type": "list",
+        "default": [],
+        "_special": "umo",
+        "hint": "仅发送至已配置为 AstrBot 管理员的 OneBot 好友会话。为空时只记日志。",
+        "obvious_hint": true
+      },
+      "debug": {
+        "description": "调试日志",
+        "type": "bool",
+        "default": false
+      },
+      "log_days": {
+        "description": "运行日志保留天数",
+        "type": "int",
+        "default": 14
+      },
+      "history_days": {
+        "description": "推送历史保留天数",
+        "type": "int",
+        "default": 30
+      }
+    },
+    "collapsed": true
+  }
+}
